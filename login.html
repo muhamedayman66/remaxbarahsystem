@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RE/MAX BARAH - تسجيل الدخول</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url('images/IMG_4441.jpg') center/cover fixed;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+ 
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13, 33, 61, 0.85);
+            z-index: 0;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-form {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            padding: 35px 45px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .logo-box {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-box img {
+            width: 140px;
+            height: auto;
+            margin-bottom: 12px;
+        }
+
+        .logo-box h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .logo-box p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            background: #ffffff;
+            color: #1f2937;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #003da5;
+            box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #6b7280;
+            padding: 4px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .checkbox-label span {
+            font-size: 13px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .forgot-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .forgot-link:hover {
+            color: #e31e24;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #003da5 0%, #0057b8 100%);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 61, 165, 0.3);
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #002d7a 0%, #003da5 100%);
+            box-shadow: 0 6px 16px rgba(0, 61, 165, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .support-section {
+            text-align: center;
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .support-section p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .support-btn {
+            display: inline-block;
+            padding: 9px 22px;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .support-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: white;
+        }
+
+        .footer-brand {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-brand p {
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .footer-brand span {
+            color: #003da5;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+        }
+
+        .loading-box {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #003da5;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-box p {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+
+        .loading-box span {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .notification {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            padding: 16px 32px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s ease-out;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0; 
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .notification.success {
+            background: #10b981;
+            color: white;
+        }
+
+        .notification.error {
+            background: #ef4444;
+            color: white;
+        }
+
+        .notification.warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .notification.info {
+            background: #3b82f6;
+            color: white;
+        }
+
+        @media (max-width: 640px) {
+            .login-form {
+                padding: 30px 25px;
+            }
+
+            .logo-box h1 {
+                font-size: 22px;
+            }
+
+            .main-container {
+                padding: 15px;
+            }
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-box">
+            <div class="spinner"></div>
+            <p>جاري التحقق من البيانات</p>
+            <span>الرجاء الانتظار...</span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="login-form">
+            <div class="logo-box">
+                <img src="images/LOGO.png" alt="RE/MAX BARAH" 
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'180\' height=\'60\'%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=\'24\' font-weight=\'bold\' fill=\'%23ffffff\'%3ERE/MAX BARAH%3C/text%3E%3C/svg%3E'">
+                <h1>تسجيل الدخول</h1>
+                <p>Agent Report Management System</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="input-field"
+                        placeholder="example@remaxbarah.com"
+                        required
+                        autocomplete="email"
+                    />
+                </div>
+
+<div class="input-group">
+    <label for="password">كلمة المرور</label>
+    <div class="input-wrapper">
+        <input 
+            type="password" 
+            id="password" 
+            class="input-field"
+            placeholder="أدخل كلمة المرور"
+            required
+            autocomplete="current-password"
+        />
+        <button type="button" onclick="togglePassword()" class="toggle-password">
+            <span id="eyeIcon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:20px;height:20px">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+            </span>
+        </button>
+    </div>
+</div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>تذكرني</span>
+                    </label>
+                    <a href="#" onclick="showForgotPassword(); return false;" class="forgot-link">
+                        نسيت كلمة المرور؟
+                    </a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    تسجيل الدخول
+                </button>
+            </form>
+            
+            <div class="footer">
+                <div class="footer-brand">
+                    <p>Powered by  <span>ByteCraft Technologies</span></p>
+                </div>
+                <p class="footer-copyright">© 2025 RE/MAX BARAH. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // ============================================
+        // إعدادات Google Apps Script
+        // ============================================
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwEf8abHPclR1Hm3ykZq3uROxmMAlEGy8VFFYdYqQUudvxGT20AC-G-TNMcu8qn3GT8ww/exec';
+
+        // ============================================
+        // تسجيل الدخول
+        // ============================================
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            // التحقق من صحة البريد الإلكتروني
+            if (!isValidEmail(email)) {
+                showNotification('البريد الإلكتروني غير صحيح', 'warning');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'warning');
+                return;
+            }
+
+            // التحقق من وجود رابط الـ Script
+            if (SCRIPT_URL === 'YOUR_WEB_APP_URL_HERE') {
+                showNotification('لم يتم تكوين رابط Google Apps Script', 'error');
+                console.error('SCRIPT_URL not configured!');
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain',
+                    },
+                    body: JSON.stringify({
+                        action: 'login',
+                        email: email,
+                        password: password
+                    }),
+                    redirect: 'follow'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                showLoading(false);
+
+                console.log('Login response:', result);
+
+                if (result.success) {
+                    // حفظ بيانات المستخدم
+                    const userData = {
+                        email: email,
+                        name: result.user.name,
+                        role: result.user.role,
+                        team: result.user.team,
+                        agent: result.user.agent,
+                        loginTime: new Date().toISOString()
+                    };
+
+                    const storage = rememberMe ? localStorage : sessionStorage;
+                    storage.setItem('remaxUser', JSON.stringify(userData));
+
+                    showNotification('مرحباً ' + result.user.name + '! جاري تحويلك...', 'success');
+                    
+                    // التوجيه حسب الصلاحية
+                    setTimeout(() => {
+                        if (result.user.role === 'Admin') {
+                            window.location.href = 'admin.html';
+                        } else if (result.user.role === 'Team Leader') {
+                            window.location.href = 'team-leader.html';
+                        } else {
+                            window.location.href = 'agent.html';
+                        }
+                    }, 1500);
+                } else {
+                    showNotification(result.message || 'البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+                }
+            } catch (error) {
+                showLoading(false);
+                console.error('Login Error:', error);
+                
+                let errorMessage = 'خطأ في الاتصال بالخادم';
+                
+                if (error.message.includes('Failed to fetch')) {
+                    errorMessage = 'تعذر الاتصال بالخادم. يرجى المحاولة لاحقاً';
+                }
+                
+                showNotification(errorMessage, 'error');
+            }
+        });
+
+        // ============================================
+        // التحقق من صحة البريد الإلكتروني
+        // ============================================
+        function isValidEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        // ============================================
+        // إظهار/إخفاء كلمة المرور
+        // ============================================
+ function togglePassword() {
+    const input = document.getElementById('password');
+    const icon = document.getElementById('eyeIcon');
+    
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path></svg>';
+    } else {
+        input.type = 'password';
+        icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>';
+    }
+}
+
+        // ============================================
+        // نسيت كلمة المرور
+        // ============================================
+        function showForgotPassword() {
+            showNotification('للحصول على كلمة مرور جديدة، يرجى التواصل مع Team Leader', 'info');
+        }
+
+        // ============================================
+        // الدعم الفني
+        // ============================================
+        function showSupport() {
+            showNotification('للدعم الفني: اتصل بقسم IT أو ByteCraft Technologies', 'info');
+        }
+
+        // ============================================
+        // الإشعارات
+        // ============================================
+        function showNotification(message, type = 'success') {
+            // إزالة الإشعارات القديمة
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.3s';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        function showLoading(show = true) {
+            document.getElementById('loadingOverlay').classList.toggle('hidden', !show);
+        }
+
+        // ============================================
+        // التحقق من تسجيل الدخول السابق
+        // ============================================
+        window.addEventListener('load', function() {
+            const savedUser = localStorage.getItem('remaxUser') || sessionStorage.getItem('remaxUser');
+            
+            if (savedUser) {
+                try {
+                    const userData = JSON.parse(savedUser);
+                    const loginTime = new Date(userData.loginTime);
+                    const now = new Date();
+                    const hoursDiff = (now - loginTime) / (1000 * 60 * 60);
+                    
+                    // إذا كان تسجيل الدخول خلال آخر 24 ساعة
+                    if (hoursDiff < 24) {
+                        showNotification('مرحباً بعودتك ' + userData.name + '!', 'success');
+                        setTimeout(() => {
+                            if (userData.role === 'Admin') {
+                                window.location.href = 'admin.html';
+                            } else if (userData.role === 'Team Leader') {
+                                window.location.href = 'team-leader.html';
+                            } else {
+                                window.location.href = 'agent.html';
+                            }
+                        }, 1500);
+                    } else {
+                        // حذف الجلسة القديمة
+                        localStorage.removeItem('remaxUser');
+                        sessionStorage.removeItem('remaxUser');
+                    }
+                } catch (error) {
+                    console.error('Error parsing saved user data:', error);
+                    localStorage.removeItem('remaxUser');
+                    sessionStorage.removeItem('remaxUser');
+                }
+            }
+        });
+
+        // ============================================
+        // تنسيق البريد الإلكتروني تلقائياً
+        // ============================================
+        document.getElementById('email').addEventListener('input', function(e) {
+            this.value = this.value.toLowerCase();
+        });
+
+        // ============================================
+        // Enter للانتقال بين الحقول
+        // ============================================
+        document.getElementById('email').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('password').focus();
+            }
+        });
+
+        // ============================================
+        // رسالة في Console
+        // ============================================
+        console.log('%c🏢 RE/MAX BARAH', 'color: #003da5; font-size: 18px; font-weight: bold;');
+        console.log('%c⚡ Powered by ByteCraft Technologies', 'color: #e31e24; font-size: 12px; font-weight: bold;');
+    </script>
+</body>
+</html>

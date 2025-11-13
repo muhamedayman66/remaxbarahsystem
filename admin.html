@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RE/MAX BARAH - لوحة التحكم الإدارية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * { 
+            font-family: 'Cairo', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+        }
+
+        /* ===== HEADER STYLES ===== */
+        .gradient-header {
+            background: linear-gradient(135deg, #0d213d 0%, #003da5 50%, #0057b8 100%);
+            box-shadow: 0 4px 20px rgba(0, 61, 165, 0.3);
+        }
+
+        /* ===== CARD STYLES ===== */
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .agent-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+
+        .agent-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .user-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .user-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== BUTTON STYLES ===== */
+        .tab-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .tab-btn:hover {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #003da5 0%, #0057b8 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 61, 165, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #003da5 0%, #0057b8 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 61, 165, 0.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 16px rgba(0, 61, 165, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        /* ===== BADGE STYLES ===== */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-excellent { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+            color: white; 
+        }
+        
+        .badge-good { 
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+            color: white; 
+        }
+        
+        .badge-average { 
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); 
+            color: white; 
+        }
+        
+        .badge-poor { 
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); 
+            color: white; 
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ===== INPUT STYLES ===== */
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #003da5;
+            box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.1);
+        }
+
+        .filter-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #bae6fd;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        /* ===== TABLE STYLES ===== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f9fafb;
+            padding: 14px 16px;
+            text-align: center;
+            font-weight: 700;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            text-align: center;
+            border-bottom: 1px solid #f3f4f6;
+            color: #4b5563;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        /* ===== MODAL STYLES ===== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== ANIMATION STYLES ===== */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #003da5;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ===== NOTIFICATION STYLES ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.3s ease-out;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .notification.success { background: #10b981; color: white; }
+        .notification.error { background: #ef4444; color: white; }
+        .notification.warning { background: #f59e0b; color: white; }
+        .notification.info { background: #3b82f6; color: white; }
+
+        /* ===== LOADING STYLES ===== */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+        }
+
+        .loading-box {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== INDICATOR STYLES ===== */
+        .live-indicator {
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* ===== UTILITY STYLES ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 768px) {
+            .stat-card {
+                padding: 16px;
+            }
+            
+            .tab-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-box">
+            <div class="spinner mx-auto mb-6"></div>
+            <p class="text-xl font-bold text-gray-800">جاري تحميل البيانات...</p>
+            <p class="text-sm text-gray-500 mt-2">الرجاء الانتظار</p>
+        </div>
+    </div>
+
+    <div class="min-h-screen">
+        
+        <!-- ===== HEADER SECTION ===== -->
+        <div class="gradient-header text-white py-6 px-4 md:px-8 mb-6 no-print">
+            <div class="max-w-[1800px] mx-auto">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 bg-white rounded-xl p-2 shadow-lg">
+                            <img src="images/LOGO.png" alt="RE/MAX" class="w-full h-full object-contain" onerror="this.style.display='none'">
+                        </div>
+                        <div>
+                            <h1 class="text-3xl md:text-4xl font-bold mb-1">Admin Dashboard</h1>
+                            <p class="text-sm opacity-90" id="adminInfo">RE/MAX BARAH - نظام إدارة متكامل</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-center bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-3 min-w-[180px]">
+                            <div class="text-lg font-bold" id="currentDate"></div>
+                            <div class="text-xs opacity-90 mt-1" id="currentTime"></div>
+                        </div>
+                        <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-5 rounded-xl transition-all flex items-center gap-2">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Log Out</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[1800px] mx-auto px-4 md:px-8 pb-8">
+            
+            <!-- ===== QUICK STATS SECTION ===== -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6" id="quickStats"></div>
+
+            <!-- ===== NAVIGATION TABS ===== -->
+            <div class="card p-4 mb-6 no-print">
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="showTab('dashboard')" id="tab-dashboard" class="tab-btn active">
+                        <i class="fas fa-chart-line ml-2"></i>لوحة المعلومات
+                    </button>
+                    <button onclick="showTab('reports')" id="tab-reports" class="tab-btn">
+                        <i class="fas fa-file-alt ml-2"></i>التقارير
+                    </button>
+                    <button onclick="showTab('agents')" id="tab-agents" class="tab-btn">
+                        <i class="fas fa-users ml-2"></i>الوكلاء
+                    </button>
+                    <button onclick="showTab('analytics')" id="tab-analytics" class="tab-btn">
+                        <i class="fas fa-chart-bar ml-2"></i>التحليلات
+                    </button>
+                    <button onclick="showTab('users')" id="tab-users" class="tab-btn">
+                        <i class="fas fa-user-cog ml-2"></i>المستخدمين
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== DASHBOARD TAB ===== -->
+            <div id="content-dashboard" class="tab-content">
+                <div class="space-y-6">
+                    
+                    <div class="card p-4 flex items-center justify-between no-print" style="display: none;">
+                        <div class="flex items-center gap-3">
+                            <span class="live-indicator"></span>
+                            <span class="text-sm font-bold text-gray-800">التحديث اللحظي مفعّل</span>
+                            <span class="text-xs text-gray-600">- يتم التحديث كل 30 ثانية</span>
+                        </div>
+                        <div class="text-xs font-semibold text-gray-700">
+                            آخر تحديث: <span id="dashboardLastUpdate" class="text-green-600">---</span>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b-2 border-green-500">
+                            <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fas fa-chart-pie text-green-500"></i>
+                                إجمالي الأداء اليوم
+                            </h2>
+                            <span class="text-sm text-gray-600" id="overallTodayDate">---</span>
+                        </div>
+                        <div id="overallTodayStats" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                            <div class="text-center py-10 col-span-full">
+                                <div class="spinner mx-auto mb-4"></div>
+                                <p class="text-gray-500 font-semibold">جاري التحميل...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="flex items-center gap-2 mb-6 pb-4 border-b-2 border-purple-500">
+                            <i class="fas fa-trophy text-purple-500 text-xl"></i>
+                            <h2 class="text-xl font-bold text-gray-800">أفضل 5 أداءات اليوم</h2>
+                        </div>
+                        <div id="topPerformersToday" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                            <div class="col-span-full text-center py-10">
+                                <div class="spinner mx-auto mb-4"></div>
+                                <p class="text-gray-500 font-semibold">جاري التحميل...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="flex items-center gap-2 mb-6 pb-4 border-b-2 border-blue-500">
+                            <i class="fas fa-users text-blue-500 text-xl"></i>
+                            <h2 class="text-xl font-bold text-gray-800">نظرة عامة على الفرق اليوم</h2>
+                        </div>
+                        <div id="teamsOverview" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="col-span-2 text-center py-10">
+                                <div class="spinner mx-auto mb-4"></div>
+                                <p class="text-gray-500 font-semibold">جاري التحميل...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== REPORTS TAB ===== -->
+            <div id="content-reports" class="tab-content hidden">
+                <div class="card p-6">
+                    
+                    <div class="filter-section mb-6">
+                        <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-filter text-blue-600"></i>
+                            تصفية التقارير
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">من تاريخ</label>
+                                <input type="date" id="reportStartDate" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">إلى تاريخ</label>
+                                <input type="date" id="reportEndDate" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">Team Leader</label>
+                                <select id="reportTeam" onchange="loadReportAgents()" class="input-field">
+                                    <option value="ALL">الكل</option>
+                                    <option value="DR. REHAM">DR. REHAM</option>
+                                    <option value="MR. MINA">MR. MINA</option>
+                                    <option value="MR. ADEL">MR. ADEL</option>
+                                    <option value="MR. MAHMOUD">MR. MAHMOUD</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">الوكيل</label>
+                                <select id="reportAgent" class="input-field">
+                                    <option value="">الكل</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="loadReports()" class="btn-primary w-full flex items-center justify-center gap-2">
+                                    <i class="fas fa-search"></i>
+                                    بحث
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 no-print">
+                        <button onclick="exportReportsExcel()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-file-excel"></i>
+                            تصدير Excel
+                        </button>
+                        <button onclick="exportReportsPDF()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-file-pdf"></i>
+                            تصدير PDF
+                        </button>
+                    </div>
+
+                    <div id="reportsContent">
+                        <div class="text-center py-20">
+                            <i class="fas fa-calendar-alt text-6xl text-gray-300 mb-4"></i>
+                            <p class="text-gray-500 text-lg font-semibold">اختر الفترة والفريق لعرض التقارير</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== AGENTS TAB ===== -->
+            <div id="content-agents" class="tab-content hidden">
+                <div class="space-y-6">
+                    
+                    <div class="card p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="relative">
+                                <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" id="agentSearch" placeholder="بحث بالاسم..." onkeyup="filterAgents()" class="input-field pr-12">
+                            </div>
+                            <select id="agentTeamFilter" onchange="filterAgents()" class="input-field">
+                                <option value="">كل الفرق</option>
+                                <option value="DR. REHAM">DR. REHAM</option>
+                                <option value="MR. MINA">MR. MINA</option>
+                                <option value="MR. ADEL">MR. ADEL</option>
+                                <option value="MR. MAHMOUD">MR. MAHMOUD</option>
+                            </select>
+                            <select id="agentStatusFilter" onchange="filterAgents()" class="input-field">
+                                <option value="">كل الحالات</option>
+                                <option value="excellent">ممتاز (40+ مكالمة)</option>
+                                <option value="good">جيد (30-40 مكالمة)</option>
+                                <option value="average">متوسط (20-30 مكالمة)</option>
+                                <option value="poor">ضعيف (أقل من 20)</option>
+                            </select>
+                            <button onclick="exportAgentsExcel()" class="btn-primary flex items-center justify-center gap-2">
+                                <i class="fas fa-file-excel"></i>
+                                تصدير Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="agentsContent" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="col-span-full text-center py-10">
+                            <div class="spinner mx-auto mb-4"></div>
+                            <p class="text-gray-500 font-semibold">جاري تحميل بيانات الوكلاء...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ANALYTICS TAB ===== -->
+            <div id="content-analytics" class="tab-content hidden">
+                <div class="space-y-6">
+                    
+                    <div class="card p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">من تاريخ</label>
+                                <input type="date" id="analyticsStart" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">إلى تاريخ</label>
+                                <input type="date" id="analyticsEnd" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-gray-700">Team Leader</label>
+                                <select id="analyticsTeam" class="input-field">
+                                    <option value="ALL">الكل</option>
+                                    <option value="DR. REHAM">DR. REHAM</option>
+                                    <option value="MR. MINA">MR. MINA</option>
+                                    <option value="MR. ADEL">MR. ADEL</option>
+                                    <option value="MR. MAHMOUD">MR. MAHMOUD</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="loadAnalytics()" class="btn-primary w-full flex items-center justify-center gap-2">
+                                    <i class="fas fa-chart-line"></i>
+                                    تحليل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="card p-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-chart-area text-green-500"></i>
+                                الاتجاه العام
+                            </h3>
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                        <div class="card p-6">
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                                <i class="fas fa-bullseye text-red-500"></i>
+                                تحقيق الأهداف
+                            </h3>
+                            <canvas id="goalsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <i class="fas fa-chart-bar text-indigo-500"></i>
+                            إحصائيات الأداء التفصيلية
+                        </h3>
+                        <div id="detailedStats" class="grid grid-cols-1 md:grid-cols-4 gap-6"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== USERS MANAGEMENT TAB ===== -->
+            <div id="content-users" class="tab-content hidden">
+                <div class="card p-6">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b-2 border-red-500">
+                        <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                            <i class="fas fa-user-cog text-red-500"></i>
+                            إدارة المستخدمين
+                        </h2>
+                        <button onclick="showAddUserModal()" class="btn-primary flex items-center gap-2">
+                            <i class="fas fa-plus"></i>
+                            إضافة مستخدم جديد
+                        </button>
+                    </div>
+                    
+                    <div id="usersList" class="space-y-4">
+                        <div class="text-center py-10">
+                            <div class="spinner mx-auto mb-4"></div>
+                            <p class="text-gray-500 font-semibold">جاري تحميل المستخدمين...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADD USER MODAL ===== -->
+    <div id="addUserModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold flex items-center gap-2">
+                    <i class="fas fa-user-plus text-blue-500"></i>
+                    إضافة مستخدم جديد
+                </h3>
+                <button onclick="closeAddUserModal()" class="text-3xl text-gray-400 hover:text-gray-600 transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addUserForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">
+                        <i class="fas fa-user ml-1 text-gray-400"></i>
+                        الاسم الكامل *
+                    </label>
+                    <input type="text" id="newUserName" required class="input-field" placeholder="أدخل الاسم الكامل">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">
+                        <i class="fas fa-envelope ml-1 text-gray-400"></i>
+                        البريد الإلكتروني *
+                    </label>
+                    <input type="email" id="newUserEmail" required class="input-field" placeholder="example@remaxbarah.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">
+                        <i class="fas fa-lock ml-1 text-gray-400"></i>
+                        كلمة المرور *
+                    </label>
+                    <input type="text" id="newUserPassword" required class="input-field" placeholder="أدخل كلمة المرور">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">
+                        <i class="fas fa-shield-alt ml-1 text-gray-400"></i>
+                        الصلاحية *
+                    </label>
+                    <select id="newUserRole" required class="input-field">
+                        <option value="">-- اختر الصلاحية --</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Team Leader">Team Leader</option>
+                        <option value="Agent">Agent</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">
+                        <i class="fas fa-users ml-1 text-gray-400"></i>
+                        Team Leader *
+                    </label>
+                    <select id="newUserTeam" required class="input-field">
+                        <option value="">-- اختر Team Leader --</option>
+                        <option value="DR. REHAM">DR. REHAM</option>
+                        <option value="MR. MINA">MR. MINA</option>
+                        <option value="MR. ADEL">MR. ADEL</option>
+                        <option value="MR. MAHMOUD">MR. MAHMOUD</option>
+                        <option value="ALL">ALL</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-4 pt-4">
+                    <button type="button" onclick="closeAddUserModal()" class="btn-secondary flex items-center justify-center gap-2">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                    <button type="submit" class="btn-primary flex items-center justify-center gap-2">
+                        <i class="fas fa-check"></i>
+                        إضافة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== AGENT DETAILS MODAL ===== -->
+    <div id="agentDetailsModal" class="modal hidden">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold flex items-center gap-2" id="agentDetailsTitle">
+                    <i class="fas fa-user-circle text-blue-500"></i>
+                    تفاصيل الوكيل
+                </h3>
+                <button onclick="closeAgentDetailsModal()" class="text-3xl text-gray-400 hover:text-gray-600 transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="agentDetailsContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURATION CONSTANTS =====
+        const CONFIG = {
+            SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwEf8abHPclR1Hm3ykZq3uROxmMAlEGy8VFFYdYqQUudvxGT20AC-G-TNMcu8qn3GT8ww/exec',
+            REFRESH_INTERVAL: 30000,
+            NOTIFICATION_DURATION: 5000
+        };
+
+        const AGENTS_DB = {
+            'DR. REHAM': ['Muhamed Ayman', 'Mariam Rashad'],
+            'MR. MINA': ['Sandra Amged', 'Fatma Ehab', 'Sara Saad', 'Christine Magdy'],
+            'MR. ADEL': [],
+            'MR. MAHMOUD': ['Alaa Hatem', 'Aya Farouk', 'Aya Mohamed']
+        };
+
+        const PERFORMANCE_THRESHOLDS = {
+            EXCELLENT: { calls: 40, meetings: 5 },
+            GOOD: { calls: 30, meetings: 3 },
+            AVERAGE: { calls: 20, meetings: 0 }
+        };
+
+        // ===== GLOBAL STATE =====
+        const State = {
+            currentUser: null,
+            allReports: [],
+            allAgentsData: [],
+            charts: {},
+            dashboardRefreshInterval: null,
+            lastDashboardData: []
+        };
+
+        // ===== AUTHENTICATION & INITIALIZATION =====
+        window.addEventListener('load', function() {
+            const userData = JSON.parse(
+                localStorage.getItem('remaxUser') || 
+                sessionStorage.getItem('remaxUser') || 
+                '{}'
+            );
+            
+            if (!userData.role || userData.role !== 'Admin') {
+                alert('ليس لديك صلاحيات الوصول لهذه الصفحة');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            State.currentUser = userData;
+            document.getElementById('adminInfo').textContent = `مرحباً ${userData.name} | ${userData.email}`;
+            
+            initializePage();
+        });
+
+        function initializePage() {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            
+            const today = new Date().toISOString().split('T')[0];
+            const weekAgo = new Date();
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            
+            document.getElementById('reportStartDate').value = today;
+            document.getElementById('reportEndDate').value = today;
+            document.getElementById('analyticsStart').value = weekAgo.toISOString().split('T')[0];
+            document.getElementById('analyticsEnd').value = today;
+            
+            loadDashboard();
+            startDashboardAutoRefresh();
+            loadUsers();
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('ar-EG', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('ar-EG');
+        }
+
+        // ===== TAB MANAGEMENT =====
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`content-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            
+            if (tab === 'dashboard') {
+                loadDashboard();
+                startDashboardAutoRefresh();
+            } else {
+                stopDashboardAutoRefresh();
+            }
+            
+            if (tab === 'reports') loadReports();
+            if (tab === 'agents') loadAgentsTab();
+            if (tab === 'analytics') loadAnalytics();
+        }
+
+        // ===== DASHBOARD FUNCTIONS =====
+        async function loadDashboard(silent = false) {
+            if (!silent) showLoading(true);
+            
+            try {
+                const today = new Date().toISOString().split('T')[0];
+                const url = `${CONFIG.SCRIPT_URL}?action=getWeekly&team=ALL&start=${today}&end=${today}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                const todayData = result.data || [];
+                State.lastDashboardData = todayData;
+                
+                const dateStr = new Date().toLocaleDateString('ar-EG', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                document.getElementById('overallTodayDate').textContent = dateStr;
+                
+                displayQuickStats(todayData);
+                displayOverallTodayStats(todayData);
+                displayTopPerformersToday(todayData);
+                await displayTeamsOverview(todayData);
+                
+                const now = new Date();
+                document.getElementById('dashboardLastUpdate').textContent = now.toLocaleTimeString('ar-EG');
+                
+                if (!silent) {
+                    showLoading(false);
+                    if (todayData.length === 0) {
+                        showNotification('لا توجد تقارير لليوم بعد', 'info');
+                    } else {
+                        showNotification(`تم تحميل ${todayData.length} تقرير لليوم`, 'success');
+                    }
+                }
+                
+            } catch (error) {
+                if (!silent) showLoading(false);
+                console.error('Error loading dashboard:', error);
+                if (!silent) {
+                    showNotification('خطأ في تحميل البيانات: ' + error.message, 'error');
+                }
+            }
+        }
+
+        function startDashboardAutoRefresh() {
+            if (State.dashboardRefreshInterval) {
+                clearInterval(State.dashboardRefreshInterval);
+            }
+            
+            State.dashboardRefreshInterval = setInterval(() => {
+                loadDashboard(true);
+            }, CONFIG.REFRESH_INTERVAL);
+        }
+
+        function stopDashboardAutoRefresh() {
+            if (State.dashboardRefreshInterval) {
+                clearInterval(State.dashboardRefreshInterval);
+                State.dashboardRefreshInterval = null;
+            }
+        }
+
+        function displayQuickStats(data) {
+            const stats = calculateStats(data);
+            const avgCalls = data.length > 0 ? (stats.totalCalls / data.length).toFixed(1) : '0';
+            
+            const statsData = [
+                { icon: 'fas fa-users', label: 'وكلاء قدموا تقارير', value: data.length, color: 'blue' },
+                { icon: 'fas fa-phone', label: 'إجمالي المكالمات', value: stats.totalCalls, color: 'indigo' },
+                { icon: 'fas fa-home', label: 'إجمالي الاجتماعات', value: stats.totalMeetings, color: 'purple' },
+                { icon: 'fas fa-heart', label: 'إجمالي المهتمون', value: stats.totalInterested, color: 'red' },
+                { icon: 'fab fa-whatsapp', label: 'إجمالي واتساب', value: stats.totalWhatsapp, color: 'green' },
+                { icon: 'fas fa-chart-pie', label: 'متوسط المكالمات', value: avgCalls, color: 'teal' }
+            ];
+            
+            const html = statsData.map(stat => `
+                <div class="stat-card p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-2"><i class="${stat.icon}"></i></div>
+                    <div class="text-sm text-gray-600 font-bold">${stat.label}</div>
+                    <div class="text-4xl font-black text-${stat.color}-600 mt-2">${stat.value}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('quickStats').innerHTML = html;
+        }
+
+        function displayOverallTodayStats(data) {
+            const stats = calculateStats(data);
+            const avgCalls = data.length > 0 ? (stats.totalCalls / data.length).toFixed(1) : '0';
+            const avgMeetings = data.length > 0 ? (stats.totalMeetings / data.length).toFixed(1) : '0';
+            const conversionRate = stats.totalCalls > 0 ? ((stats.totalInterested / stats.totalCalls) * 100).toFixed(1) : 0;
+            
+            const overallStats = [
+                { icon: 'fas fa-phone', label: 'إجمالي المكالمات', value: stats.totalCalls, avg: avgCalls, color: 'blue' },
+                { icon: 'fas fa-home', label: 'إجمالي الاجتماعات', value: stats.totalMeetings, avg: avgMeetings, color: 'purple' },
+                { icon: 'fas fa-heart', label: 'إجمالي المهتمون', value: stats.totalInterested, rate: conversionRate, color: 'red' },
+                { icon: 'fas fa-clipboard-list', label: 'إجمالي المتابعات', value: stats.totalFollowUp, color: 'teal' },
+                { icon: 'fab fa-whatsapp', label: 'إجمالي واتساب', value: stats.totalWhatsapp, color: 'green' },
+                { icon: 'fab fa-facebook', label: 'إجمالي فيسبوك', value: stats.totalFacebook, color: 'indigo' }
+            ];
+            
+            const html = overallStats.map(stat => `
+                <div class="bg-gradient-to-br from-${stat.color}-50 to-${stat.color}-100 p-6 rounded-2xl text-center border-2 border-${stat.color}-300 shadow-lg">
+                    <div class="text-3xl mb-2"><i class="${stat.icon}"></i></div>
+                    <div class="text-sm text-gray-700 font-bold mb-2">${stat.label}</div>
+                    <div class="text-4xl font-black text-${stat.color}-600">${stat.value}</div>
+                    <div class="text-xs text-gray-600 mt-2">
+                        ${stat.avg ? `متوسط: ${stat.avg}` : ''}
+                        ${stat.rate ? `معدل: ${stat.rate}%` : ''}
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('overallTodayStats').innerHTML = html;
+        }
+
+        function displayTopPerformersToday(data) {
+            if (data.length === 0) {
+                document.getElementById('topPerformersToday').innerHTML = `
+                    <div class="col-span-full text-center py-10">
+                        <div class="text-6xl mb-4"><i class="fas fa-trophy"></i></div>
+                        <p class="text-gray-500 text-lg font-bold">لا توجد بيانات لليوم</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const sorted = [...data].sort((a, b) => {
+                const callsDiff = parseInt(b.coldCalls || 0) - parseInt(a.coldCalls || 0);
+                if (callsDiff !== 0) return callsDiff;
+                return parseInt(b.meetings || 0) - parseInt(a.meetings || 0);
+            }).slice(0, 5);
+            
+            const medals = ['medal', 'medal', 'medal', 'award', 'star'];
+            const medalColors = ['#FFD700', '#C0C0C0', '#CD7F32', '#4169E1', '#FFA500'];
+            const colors = [
+                'from-yellow-100 to-yellow-200 border-yellow-500',
+                'from-gray-100 to-gray-200 border-gray-400',
+                'from-orange-100 to-orange-200 border-orange-400',
+                'from-blue-100 to-blue-200 border-blue-400',
+                'from-green-100 to-green-200 border-green-400'
+            ];
+            
+            const html = sorted.map((agent, index) => {
+                const calls = parseInt(agent.coldCalls || 0);
+                const meetings = parseInt(agent.meetings || 0);
+                const interested = parseInt(agent.interested || 0);
+                const whatsapp = parseInt(agent.whatsappSent || 0);
+                const performance = calculatePerformance(agent);
+                
+                return `
+                    <div class="bg-gradient-to-br ${colors[index]} p-5 rounded-2xl border-4 shadow-xl">
+                        <div class="text-center mb-3">
+                            <div class="text-5xl mb-2">
+                                <i class="fas fa-${medals[index]}" style="color: ${medalColors[index]};"></i>
+                            </div>
+                            <div class="text-xl font-black text-gray-800">${agent.agent}</div>
+                            <div class="text-sm text-gray-600 mt-1">${agent.team}</div>
+                            <span class="badge ${performance.class} text-xs mt-2">${performance.text}</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                            <div class="bg-white bg-opacity-70 p-2 rounded-lg">
+                                <div class="text-gray-600">مكالمات</div>
+                                <div class="text-2xl font-black text-indigo-600">${calls}</div>
+                            </div>
+                            <div class="bg-white bg-opacity-70 p-2 rounded-lg">
+                                <div class="text-gray-600">اجتماعات</div>
+                                <div class="text-2xl font-black text-purple-600">${meetings}</div>
+                            </div>
+                            <div class="bg-white bg-opacity-70 p-2 rounded-lg">
+                                <div class="text-gray-600">مهتمون</div>
+                                <div class="text-xl font-black text-red-600">${interested}</div>
+                            </div>
+                            <div class="bg-white bg-opacity-70 p-2 rounded-lg">
+                                <div class="text-gray-600">واتساب</div>
+                                <div class="text-xl font-black text-green-600">${whatsapp}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('topPerformersToday').innerHTML = html;
+        }
+
+        async function displayTeamsOverview(todayData) {
+            const teams = ['DR. REHAM', 'MR. MINA', 'MR. ADEL', 'MR. MAHMOUD'];
+            const colors = {
+                'DR. REHAM': { bg: 'from-purple-50 to-purple-100', border: 'border-purple-300', text: 'text-purple-700' },
+                'MR. MINA': { bg: 'from-blue-50 to-blue-100', border: 'border-blue-300', text: 'text-blue-700' },
+                'MR. ADEL': { bg: 'from-indigo-50 to-indigo-100', border: 'border-indigo-300', text: 'text-indigo-700' },
+                'MR. MAHMOUD': { bg: 'from-teal-50 to-teal-100', border: 'border-teal-300', text: 'text-teal-700' }
+            };
+            
+            const html = teams.map(team => {
+                const teamData = todayData.filter(r => r.team === team);
+                const stats = calculateStats(teamData);
+                const avgCalls = teamData.length > 0 ? (stats.totalCalls / teamData.length).toFixed(1) : '0';
+                const color = colors[team];
+                
+                return `
+                    <div class="bg-gradient-to-br ${color.bg} p-6 rounded-2xl border-2 ${color.border} shadow-lg card-hover">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h4 class="text-xl font-black ${color.text}">${team}</h4>
+                                <p class="text-sm text-gray-600">${teamData.length} وكيل قدم تقرير</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-gray-600">متوسط المكالمات</div>
+                                <div class="text-3xl font-black ${color.text}">${avgCalls}</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="text-xs text-gray-600">مكالمات</div>
+                                <div class="text-xl font-black text-indigo-600">${stats.totalCalls}</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="text-xs text-gray-600">اجتماعات</div>
+                                <div class="text-xl font-black text-purple-600">${stats.totalMeetings}</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="text-xs text-gray-600">مهتمون</div>
+                                <div class="text-xl font-black text-red-600">${stats.totalInterested}</div>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg">
+                                <div class="text-xs text-gray-600">واتساب</div>
+                                <div class="text-xl font-black text-green-600">${stats.totalWhatsapp}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('teamsOverview').innerHTML = html;
+        }
+
+        // ===== REPORTS FUNCTIONS =====
+        function loadReportAgents() {
+            const team = document.getElementById('reportTeam').value;
+            const select = document.getElementById('reportAgent');
+            select.innerHTML = '<option value="">الكل</option>';
+            
+            if (team !== 'ALL' && AGENTS_DB[team]) {
+                AGENTS_DB[team].forEach(agent => {
+                    select.innerHTML += `<option value="${agent}">${agent}</option>`;
+                });
+            }
+        }
+
+        async function loadReports() {
+            const start = document.getElementById('reportStartDate').value;
+            const end = document.getElementById('reportEndDate').value;
+            const team = document.getElementById('reportTeam').value;
+            const agent = document.getElementById('reportAgent').value;
+            
+            if (!start || !end) {
+                showNotification('يرجى اختيار الفترة الزمنية', 'warning');
+                return;
+            }
+            
+            showLoading(true);
+            
+            try {
+                const url = `${CONFIG.SCRIPT_URL}?action=getWeekly&team=${team}&agent=${encodeURIComponent(agent)}&start=${start}&end=${end}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                State.allReports = result.data || [];
+                displayReportsTable(State.allReports);
+                
+                showLoading(false);
+                
+                if (State.allReports.length === 0) {
+                    showNotification('لا توجد تقارير لهذه الفترة', 'info');
+                } else {
+                    showNotification(`تم تحميل ${State.allReports.length} تقرير`, 'success');
+                }
+            } catch (error) {
+                showLoading(false);
+                showNotification('خطأ في تحميل التقارير: ' + error.message, 'error');
+            }
+        }
+
+        function displayReportsTable(reports) {
+            if (reports.length === 0) {
+                document.getElementById('reportsContent').innerHTML = `
+                    <div class="text-center py-20">
+                        <div class="text-6xl mb-4"><i class="fas fa-inbox text-gray-400"></i></div>
+                        <p class="text-gray-500 text-xl font-bold">لا توجد تقارير</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const tableRows = reports.map(report => {
+                const performance = calculatePerformance(report);
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="font-bold">${report.date}</td>
+                        <td>${report.team}</td>
+                        <td class="font-bold">${report.agent}</td>
+                        <td><span class="text-indigo-600 font-black text-lg">${report.coldCalls || 0}</span></td>
+                        <td><span class="text-purple-600 font-black text-lg">${report.meetings || 0}</span></td>
+                        <td><span class="text-red-600 font-black text-lg">${report.interested || 0}</span></td>
+                        <td><span class="text-teal-600 font-black text-lg">${report.followUp || 0}</span></td>
+                        <td><span class="text-green-600 font-black text-lg">${report.whatsappSent || 0}</span></td>
+                        <td><span class="badge ${performance.class} text-xs">${performance.text}</span></td>
+                        <td>
+                            <button onclick="showAgentDetails('${report.agent}', '${report.team}')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-1 px-3 rounded text-xs">
+                                <i class="fas fa-chart-bar"></i> تفاصيل
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            const html = `
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>Team Leader</th>
+                                <th>الوكيل</th>
+                                <th>المكالمات</th>
+                                <th>الاجتماعات</th>
+                                <th>مهتمون</th>
+                                <th>متابعة</th>
+                                <th>واتساب</th>
+                                <th>التقييم</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>${tableRows}</tbody>
+                    </table>
+                </div>
+            `;
+            
+            document.getElementById('reportsContent').innerHTML = html;
+        }
+
+        function exportReportsExcel() {
+            if (State.allReports.length === 0) {
+                showNotification('لا توجد تقارير للتصدير', 'warning');
+                return;
+            }
+            
+            const wb = XLSX.utils.book_new();
+            const wsData = [
+                ['RE/MAX BARAH - التقارير'],
+                [''],
+                ['التاريخ', 'Team Leader', 'الوكيل', 'المكالمات', 'الاجتماعات', 'مهتمون', 'متابعة', 'واتساب', 'فيسبوك', 'التقييم']
+            ];
+            
+            State.allReports.forEach(report => {
+                wsData.push([
+                    report.date,
+                    report.team,
+                    report.agent,
+                    report.coldCalls || 0,
+                    report.meetings || 0,
+                    report.interested || 0,
+                    report.followUp || 0,
+                    report.whatsappSent || 0,
+                    report.facebookAds || 0,
+                    report.rating || ''
+                ]);
+            });
+            
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+            ws['!cols'] = [
+                {wch: 12}, {wch: 15}, {wch: 20}, {wch: 10}, {wch: 12}, 
+                {wch: 10}, {wch: 10}, {wch: 10}, {wch: 10}, {wch: 25}
+            ];
+            
+            XLSX.utils.book_append_sheet(wb, ws, 'التقارير');
+            
+            const start = document.getElementById('reportStartDate').value;
+            const end = document.getElementById('reportEndDate').value;
+            XLSX.writeFile(wb, `RE_MAX_Reports_${start}_to_${end}.xlsx`);
+            
+            showNotification('تم تصدير التقارير بنجاح!', 'success');
+        }
+
+        function printReports() {
+            window.print();
+        }
+
+        function printReports() {
+            window.print();
+        }
+
+        function exportReportsPDF() {
+            showNotification('استخدم خاصية الطباعة من المتصفح لحفظ كـ PDF', 'info');
+            setTimeout(() => window.print(), 1000);
+        }
+
+        // ===== AGENTS FUNCTIONS =====
+        async function loadAgentsTab() {
+            showLoading(true);
+            
+            try {
+                const today = new Date().toISOString().split('T')[0];
+                const monthAgo = new Date();
+                monthAgo.setMonth(monthAgo.getMonth() - 1);
+                
+                const url = `${CONFIG.SCRIPT_URL}?action=getWeekly&team=ALL&start=${monthAgo.toISOString().split('T')[0]}&end=${today}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                State.allAgentsData = processAgentsData(result.data || []);
+                displayAgentsGrid(State.allAgentsData);
+                
+                showLoading(false);
+            } catch (error) {
+                showLoading(false);
+                showNotification('خطأ في تحميل بيانات الوكلاء: ' + error.message, 'error');
+            }
+        }
+
+        function processAgentsData(reports) {
+            const agentsMap = {};
+            
+            reports.forEach(report => {
+                if (!agentsMap[report.agent]) {
+                    agentsMap[report.agent] = {
+                        agent: report.agent,
+                        team: report.team,
+                        days: 0,
+                        totalCalls: 0,
+                        totalMeetings: 0,
+                        totalInterested: 0,
+                        totalFollowUp: 0,
+                        totalWhatsapp: 0,
+                        totalFacebook: 0
+                    };
+                }
+                
+                agentsMap[report.agent].days++;
+                agentsMap[report.agent].totalCalls += parseInt(report.coldCalls || 0);
+                agentsMap[report.agent].totalMeetings += parseInt(report.meetings || 0);
+                agentsMap[report.agent].totalInterested += parseInt(report.interested || 0);
+                agentsMap[report.agent].totalFollowUp += parseInt(report.followUp || 0);
+                agentsMap[report.agent].totalWhatsapp += parseInt(report.whatsappSent || 0);
+                agentsMap[report.agent].totalFacebook += parseInt(report.facebookAds || 0);
+            });
+            
+            return Object.values(agentsMap).map(agent => {
+                agent.avgCalls = (agent.totalCalls / agent.days).toFixed(1);
+                agent.avgMeetings = (agent.totalMeetings / agent.days).toFixed(1);
+                
+                if (agent.avgCalls >= 40) agent.performance = 'excellent';
+                else if (agent.avgCalls >= 30) agent.performance = 'good';
+                else if (agent.avgCalls >= 20) agent.performance = 'average';
+                else agent.performance = 'poor';
+                
+                return agent;
+            });
+        }
+
+        function displayAgentsGrid(agents) {
+            if (agents.length === 0) {
+                document.getElementById('agentsContent').innerHTML = `
+                    <div class="col-span-full text-center py-20">
+                        <div class="text-6xl mb-4"><i class="fas fa-user-friends text-gray-400"></i></div>
+                        <p class="text-gray-500 text-xl font-bold">لا توجد بيانات</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const html = agents.map(agent => {
+                const performanceClass = {
+                    'excellent': 'badge-excellent',
+                    'good': 'badge-good',
+                    'average': 'badge-average',
+                    'poor': 'badge-poor'
+                }[agent.performance];
+                
+                const performanceText = {
+                    'excellent': '<i class="fas fa-trophy"></i> ممتاز',
+                    'good': '<i class="fas fa-star"></i> جيد',
+                    'average': '<i class="fas fa-thumbs-up"></i> متوسط',
+                    'poor': '<i class="fas fa-exclamation-triangle"></i> ضعيف'
+                }[agent.performance];
+                
+                return `
+                    <div class="agent-card bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <h4 class="text-xl font-black text-gray-800">${agent.agent}</h4>
+                                <p class="text-sm text-gray-600">${agent.team}</p>
+                            </div>
+                            <span class="badge ${performanceClass}">${performanceText}</span>
+                        </div>
+                        
+                        <div class="space-y-3 mb-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">أيام العمل</span>
+                                <span class="font-black text-lg">${agent.days}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">متوسط المكالمات/يوم</span>
+                                <span class="font-black text-2xl text-indigo-600">${agent.avgCalls}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-600">متوسط الاجتماعات/يوم</span>
+                                <span class="font-black text-xl text-purple-600">${agent.avgMeetings}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-2 text-center text-xs mb-4">
+                            <div class="bg-red-50 p-2 rounded-lg border border-red-200">
+                                <div class="text-gray-600">مهتمون</div>
+                                <div class="text-lg font-black text-red-600">${agent.totalInterested}</div>
+                            </div>
+                            <div class="bg-green-50 p-2 rounded-lg border border-green-200">
+                                <div class="text-gray-600">واتساب</div>
+                                <div class="text-lg font-black text-green-600">${agent.totalWhatsapp}</div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="showAgentDetails('${agent.agent}', '${agent.team}')" class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-2 rounded-lg transition-all">
+                            <i class="fas fa-chart-pie"></i> عرض التفاصيل الكاملة
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('agentsContent').innerHTML = html;
+        }
+
+        function filterAgents() {
+            const searchTerm = document.getElementById('agentSearch').value.toLowerCase();
+            const teamFilter = document.getElementById('agentTeamFilter').value;
+            const statusFilter = document.getElementById('agentStatusFilter').value;
+            
+            let filtered = State.allAgentsData.filter(agent => {
+                const matchesSearch = agent.agent.toLowerCase().includes(searchTerm);
+                const matchesTeam = !teamFilter || agent.team === teamFilter;
+                const matchesStatus = !statusFilter || agent.performance === statusFilter;
+                
+                return matchesSearch && matchesTeam && matchesStatus;
+            });
+            
+            displayAgentsGrid(filtered);
+        }
+
+        function exportAgentsExcel() {
+            if (State.allAgentsData.length === 0) {
+                showNotification('لا توجد بيانات للتصدير', 'warning');
+                return;
+            }
+            
+            const wb = XLSX.utils.book_new();
+            const wsData = [
+                ['RE/MAX BARAH - إحصائيات الوكلاء'],
+                [''],
+                ['الوكيل', 'Team Leader', 'أيام العمل', 'إجمالي المكالمات', 'متوسط المكالمات', 'إجمالي الاجتماعات', 'متوسط الاجتماعات', 'مهتمون', 'واتساب', 'الأداء']
+            ];
+            
+            State.allAgentsData.forEach(agent => {
+                wsData.push([
+                    agent.agent,
+                    agent.team,
+                    agent.days,
+                    agent.totalCalls,
+                    agent.avgCalls,
+                    agent.totalMeetings,
+                    agent.avgMeetings,
+                    agent.totalInterested,
+                    agent.totalWhatsapp,
+                    agent.performance === 'excellent' ? 'ممتاز' : agent.performance === 'good' ? 'جيد' : agent.performance === 'average' ? 'متوسط' : 'ضعيف'
+                ]);
+            });
+            
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+            ws['!cols'] = [
+                {wch: 20}, {wch: 15}, {wch: 12}, {wch: 15}, {wch: 15}, 
+                {wch: 18}, {wch: 18}, {wch: 10}, {wch: 10}, {wch: 12}
+            ];
+            
+            XLSX.utils.book_append_sheet(wb, ws, 'إحصائيات الوكلاء');
+            XLSX.writeFile(wb, `RE_MAX_Agents_Stats_${new Date().toISOString().split('T')[0]}.xlsx`);
+            
+            showNotification('تم تصدير البيانات بنجاح!', 'success');
+        }
+
+        // ===== AGENT DETAILS FUNCTIONS =====
+        async function showAgentDetails(agentName, teamName) {
+            showLoading(true);
+            
+            try {
+                const today = new Date().toISOString().split('T')[0];
+                const monthAgo = new Date();
+                monthAgo.setMonth(monthAgo.getMonth() - 1);
+                
+                const url = `${CONFIG.SCRIPT_URL}?action=getWeekly&team=${teamName}&agent=${encodeURIComponent(agentName)}&start=${monthAgo.toISOString().split('T')[0]}&end=${today}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                const reports = result.data || [];
+                displayAgentDetailsModal(agentName, teamName, reports);
+                
+                showLoading(false);
+            } catch (error) {
+                showLoading(false);
+                showNotification('خطأ في تحميل التفاصيل: ' + error.message, 'error');
+            }
+        }
+
+        function displayAgentDetailsModal(agentName, teamName, reports) {
+            document.getElementById('agentDetailsTitle').innerHTML = `<i class="fas fa-user-circle text-blue-500"></i> ${agentName} - ${teamName}`;
+            
+            if (reports.length === 0) {
+                document.getElementById('agentDetailsContent').innerHTML = `
+                    <div class="text-center py-10">
+                        <p class="text-gray-500">لا توجد تقارير لهذا الوكيل</p>
+                    </div>
+                `;
+                document.getElementById('agentDetailsModal').classList.remove('hidden');
+                return;
+            }
+            
+            const stats = calculateStats(reports);
+            const avgCalls = (stats.totalCalls / reports.length).toFixed(1);
+            const avgMeetings = (stats.totalMeetings / reports.length).toFixed(1);
+            
+            let html = `
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-blue-50 p-4 rounded-xl text-center border-2 border-blue-200">
+                        <div class="text-xs text-gray-600 mb-1">أيام العمل</div>
+                        <div class="text-3xl font-black text-blue-600">${reports.length}</div>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-xl text-center border-2 border-indigo-200">
+                        <div class="text-xs text-gray-600 mb-1">متوسط المكالمات</div>
+                        <div class="text-3xl font-black text-indigo-600">${avgCalls}</div>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl text-center border-2 border-purple-200">
+                        <div class="text-xs text-gray-600 mb-1">متوسط الاجتماعات</div>
+                        <div class="text-3xl font-black text-purple-600">${avgMeetings}</div>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-xl text-center border-2 border-green-200">
+                        <div class="text-xs text-gray-600 mb-1">إجمالي المهتمين</div>
+                        <div class="text-3xl font-black text-green-600">${stats.totalInterested}</div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-black mb-4"><i class="fas fa-chart-bar"></i> الإحصائيات التفصيلية</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <div class="text-xs text-gray-600">إجمالي المكالمات</div>
+                            <div class="text-xl font-black">${stats.totalCalls}</div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <div class="text-xs text-gray-600">إجمالي الاجتماعات</div>
+                            <div class="text-xl font-black">${stats.totalMeetings}</div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <div class="text-xs text-gray-600">إجمالي المتابعات</div>
+                            <div class="text-xl font-black">${stats.totalFollowUp}</div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <div class="text-xs text-gray-600">إجمالي واتساب</div>
+                            <div class="text-xl font-black">${stats.totalWhatsapp}</div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <div class="text-xs text-gray-600">إجمالي فيسبوك</div>
+                            <div class="text-xl font-black">${stats.totalFacebook}</div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <div class="text-xs text-gray-600">معدل التحويل</div>
+                            <div class="text-xl font-black">${((stats.totalInterested / stats.totalCalls) * 100).toFixed(1)}%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-black mb-4"><i class="fas fa-file-alt"></i> التقارير الأخيرة (آخر 10 أيام)</h4>
+                    <div class="space-y-2 max-h-96 overflow-y-auto">
+            `;
+            
+            reports.slice(0, 10).forEach(report => {
+                const performance = calculatePerformance(report);
+                html += `
+                    <div class="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 transition-all">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold"><i class="far fa-calendar-alt"></i> ${report.date}</span>
+                            <span class="badge ${performance.class} text-xs">${performance.text}</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center text-xs">
+                            <div>
+                                <div class="text-gray-600">مكالمات</div>
+                                <div class="text-lg font-black text-indigo-600">${report.coldCalls || 0}</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-600">اجتماعات</div>
+                                <div class="text-lg font-black text-purple-600">${report.meetings || 0}</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-600">مهتمون</div>
+                                <div class="text-lg font-black text-red-600">${report.interested || 0}</div>
+                            </div>
+                            <div>
+                                <div class="text-gray-600">واتساب</div>
+                                <div class="text-lg font-black text-green-600">${report.whatsappSent || 0}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `</div></div>`;
+            
+            document.getElementById('agentDetailsContent').innerHTML = html;
+            document.getElementById('agentDetailsModal').classList.remove('hidden');
+        }
+
+        function closeAgentDetailsModal() {
+            document.getElementById('agentDetailsModal').classList.add('hidden');
+        }
+
+        // ===== ANALYTICS FUNCTIONS =====
+        async function loadAnalytics() {
+            const start = document.getElementById('analyticsStart').value;
+            const end = document.getElementById('analyticsEnd').value;
+            const team = document.getElementById('analyticsTeam').value;
+            
+            if (!start || !end) {
+                showNotification('يرجى اختيار الفترة الزمنية', 'warning');
+                return;
+            }
+            
+            showLoading(true);
+            
+            try {
+                const url = `${CONFIG.SCRIPT_URL}?action=getWeekly&team=${team}&start=${start}&end=${end}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                const reports = result.data || [];
+                
+                if (reports.length === 0) {
+                    showNotification('لا توجد بيانات للفترة المحددة', 'info');
+                    showLoading(false);
+                    return;
+                }
+                
+                createTeamsChart(reports);
+                createTrendChart(reports);
+                createGoalsChart(reports);
+                displayDetailedStats(reports);
+                
+                showLoading(false);
+                showNotification(`تم تحليل ${reports.length} تقرير`, 'success');
+            } catch (error) {
+                showLoading(false);
+                showNotification('خطأ في تحميل التحليلات: ' + error.message, 'error');
+            }
+        }
+
+        function createTeamsChart(reports) {
+            const ctx = document.getElementById('teamsChart');
+            if (!ctx) return;
+            
+            const teamStats = {};
+            reports.forEach(report => {
+                if (!teamStats[report.team]) {
+                    teamStats[report.team] = { calls: 0, meetings: 0 };
+                }
+                teamStats[report.team].calls += parseInt(report.coldCalls || 0);
+                teamStats[report.team].meetings += parseInt(report.meetings || 0);
+            });
+            
+            const teams = Object.keys(teamStats);
+            const calls = teams.map(t => teamStats[t].calls);
+            const meetings = teams.map(t => teamStats[t].meetings);
+            
+            if (State.charts.teamsChart) State.charts.teamsChart.destroy();
+            
+            State.charts.teamsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: teams,
+                    datasets: [
+                        {
+                            label: 'مكالمات',
+                            data: calls,
+                            backgroundColor: '#6366f1'
+                        },
+                        {
+                            label: 'اجتماعات',
+                            data: meetings,
+                            backgroundColor: '#a855f7'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: true, position: 'bottom' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function createTrendChart(reports) {
+            const ctx = document.getElementById('trendChart');
+            if (!ctx) return;
+            
+            const weeklyData = {};
+            reports.forEach(report => {
+                const date = new Date(report.date);
+                const week = getWeekNumber(date);
+                if (!weeklyData[week]) {
+                    weeklyData[week] = { calls: 0, count: 0 };
+                }
+                weeklyData[week].calls += parseInt(report.coldCalls || 0);
+                weeklyData[week].count++;
+            });
+            
+            const weeks = Object.keys(weeklyData).sort();
+            const avgCalls = weeks.map(w => (weeklyData[w].calls / weeklyData[w].count).toFixed(1));
+            
+            if (State.charts.trendChart) State.charts.trendChart.destroy();
+            
+            State.charts.trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: weeks.map(w => `أسبوع ${w}`),
+                    datasets: [{
+                        label: 'متوسط المكالمات',
+                        data: avgCalls,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: true, position: 'bottom' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function createGoalsChart(reports) {
+            const ctx = document.getElementById('goalsChart');
+            if (!ctx) return;
+            
+            let totalCalls = 0, totalMeetings = 0, totalWhatsapp = 0;
+            const days = reports.length;
+            
+            reports.forEach(report => {
+                totalCalls += parseInt(report.coldCalls || 0);
+                totalMeetings += parseInt(report.meetings || 0);
+                totalWhatsapp += parseInt(report.whatsappSent || 0);
+            });
+            
+            const avgCalls = days > 0 ? (totalCalls / days) : 0;
+            const avgMeetings = days > 0 ? (totalMeetings / days) : 0;
+            const avgWhatsapp = days > 0 ? (totalWhatsapp / days) : 0;
+            
+            const callsPercent = Math.min((avgCalls / 40) * 100, 100);
+            const meetingsPercent = Math.min((avgMeetings / 5) * 100, 100);
+            const whatsappPercent = Math.min((avgWhatsapp / 60) * 100, 100);
+            
+            if (State.charts.goalsChart) State.charts.goalsChart.destroy();
+            
+            State.charts.goalsChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['مكالمات', 'اجتماعات', 'واتساب'],
+                    datasets: [{
+                        data: [callsPercent, meetingsPercent, whatsappPercent],
+                        backgroundColor: ['#6366f1', '#a855f7', '#10b981'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: true, position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed.toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function displayDetailedStats(reports) {
+            const stats = calculateStats(reports);
+            const totalDays = reports.length;
+            
+            const detailedStats = [
+                {
+                    label: 'إجمالي المكالمات',
+                    value: stats.totalCalls,
+                    extra: `متوسط: ${(stats.totalCalls / totalDays).toFixed(1)}/يوم`,
+                    color: 'blue'
+                },
+                {
+                    label: 'إجمالي الاجتماعات',
+                    value: stats.totalMeetings,
+                    extra: `متوسط: ${(stats.totalMeetings / totalDays).toFixed(1)}/يوم`,
+                    color: 'purple'
+                },
+                {
+                    label: 'إجمالي المهتمين',
+                    value: stats.totalInterested,
+                    extra: `معدل التحويل: ${((stats.totalInterested / stats.totalCalls) * 100).toFixed(1)}%`,
+                    color: 'red'
+                },
+                {
+                    label: 'إجمالي واتساب',
+                    value: stats.totalWhatsapp,
+                    extra: `متوسط: ${(stats.totalWhatsapp / totalDays).toFixed(1)}/يوم`,
+                    color: 'green'
+                }
+            ];
+            
+            const html = detailedStats.map(stat => `
+                <div class="bg-${stat.color}-50 p-6 rounded-xl border-2 border-${stat.color}-200 text-center">
+                    <div class="text-sm text-gray-600 mb-2">${stat.label}</div>
+                    <div class="text-4xl font-black text-${stat.color}-600">${stat.value}</div>
+                    <div class="text-xs text-gray-500 mt-2">${stat.extra}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('detailedStats').innerHTML = html;
+        }
+
+        // ===== USERS MANAGEMENT FUNCTIONS =====
+        async function loadUsers() {
+            try {
+                const url = `${CONFIG.SCRIPT_URL}?action=getUsers&adminEmail=${State.currentUser.email}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                
+                if (result.success && result.users) {
+                    displayUsers(result.users);
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        function displayUsers(users) {
+            if (users.length === 0) {
+                document.getElementById('usersList').innerHTML = `
+                    <div class="text-center py-10">
+                        <p class="text-gray-500 font-bold">لا يوجد مستخدمين</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const admins = users.filter(u => u.role === 'Admin');
+            const leaders = users.filter(u => u.role === 'Team Leader');
+            const agents = users.filter(u => u.role === 'Agent');
+            
+            let html = '';
+            
+            if (admins.length > 0) {
+                html += `
+                    <div class="mb-6">
+                        <h3 class="text-xl font-black mb-3 text-red-600"><i class="fas fa-crown"></i> المديرون (${admins.length})</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                `;
+                admins.forEach(user => html += createUserCard(user, 'red'));
+                html += '</div></div>';
+            }
+            
+            if (leaders.length > 0) {
+                html += `
+                    <div class="mb-6">
+                        <h3 class="text-xl font-black mb-3 text-purple-600"><i class="fas fa-users"></i> قادة الفرق (${leaders.length})</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                `;
+                leaders.forEach(user => html += createUserCard(user, 'purple'));
+                html += '</div></div>';
+            }
+            
+            if (agents.length > 0) {
+                html += `
+                    <div class="mb-6">
+                        <h3 class="text-xl font-black mb-3 text-blue-600"><i class="fas fa-user-tie"></i> الوكلاء (${agents.length})</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                `;
+                agents.forEach(user => html += createUserCard(user, 'blue'));
+                html += '</div></div>';
+            }
+            
+            document.getElementById('usersList').innerHTML = html;
+        }
+
+        function createUserCard(user, color) {
+            const statusBadge = user.status === 'نشط' ? 
+                '<span class="status-badge status-active"><i class="fas fa-check-circle"></i> نشط</span>' :
+                '<span class="status-badge status-inactive"><i class="fas fa-times-circle"></i> معطل</span>';
+            
+            return `
+                <div class="bg-gradient-to-br from-${color}-50 to-${color}-100 p-5 rounded-2xl border-2 border-${color}-300 hover:shadow-lg transition-all">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h4 class="text-lg font-black text-gray-800">${user.name}</h4>
+                            <p class="text-sm text-gray-600">${user.role}</p>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    <div class="space-y-2 text-sm mb-4">
+                        <p><strong><i class="fas fa-envelope"></i> البريد:</strong> ${user.email}</p>
+                        <p><strong><i class="fas fa-users"></i> الفريق:</strong> ${user.team}</p>
+                        ${user.lastLogin ? `<p><strong><i class="fas fa-clock"></i> آخر دخول:</strong> ${user.lastLogin}</p>` : ''}
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="editUser('${user.email}')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 rounded-lg transition-all text-xs">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button onclick="deleteUser('${user.email}')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 rounded-lg transition-all text-xs">
+                            <i class="fas fa-trash-alt"></i> حذف
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showAddUserModal() {
+            document.getElementById('addUserModal').classList.remove('hidden');
+        }
+
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').classList.add('hidden');
+            document.getElementById('addUserForm').reset();
+        }
+
+        document.getElementById('addUserForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const data = {
+                action: 'addUser',
+                adminEmail: State.currentUser.email,
+                name: document.getElementById('newUserName').value,
+                email: document.getElementById('newUserEmail').value.toLowerCase(),
+                password: document.getElementById('newUserPassword').value,
+                role: document.getElementById('newUserRole').value,
+                team: document.getElementById('newUserTeam').value,
+                agent: document.getElementById('newUserName').value
+            };
+            
+            showLoading(true);
+            
+            try {
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                showLoading(false);
+                
+                if (result.success) {
+                    showNotification('تم إضافة المستخدم بنجاح!', 'success');
+                    closeAddUserModal();
+                    loadUsers();
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            } catch (error) {
+                showLoading(false);
+                showNotification('خطأ في الإضافة: ' + error.message, 'error');
+            }
+        });
+
+        async function deleteUser(email) {
+            if (!confirm(`هل أنت متأكد من حذف المستخدم: ${email}؟`)) {
+                return;
+            }
+            
+            showLoading(true);
+            
+            try {
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'deleteUser',
+                        adminEmail: State.currentUser.email,
+                        email: email
+                    })
+                });
+                
+                const result = await response.json();
+                showLoading(false);
+                
+                if (result.success) {
+                    showNotification('تم حذف المستخدم بنجاح!', 'success');
+                    loadUsers();
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            } catch (error) {
+                showLoading(false);
+                showNotification('خطأ في الحذف: ' + error.message, 'error');
+            }
+        }
+
+        async function editUser(email) {
+            showNotification('ميزة التعديل قيد التطوير', 'info');
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function calculateStats(reports) {
+            return {
+                totalCalls: reports.reduce((sum, r) => sum + parseInt(r.coldCalls || 0), 0),
+                totalMeetings: reports.reduce((sum, r) => sum + parseInt(r.meetings || 0), 0),
+                totalInterested: reports.reduce((sum, r) => sum + parseInt(r.interested || 0), 0),
+                totalFollowUp: reports.reduce((sum, r) => sum + parseInt(r.followUp || 0), 0),
+                totalWhatsapp: reports.reduce((sum, r) => sum + parseInt(r.whatsappSent || 0), 0),
+                totalFacebook: reports.reduce((sum, r) => sum + parseInt(r.facebookAds || 0), 0)
+            };
+        }
+
+        function calculatePerformance(report) {
+            const calls = parseInt(report.coldCalls || 0);
+            const meetings = parseInt(report.meetings || 0);
+            
+            if (calls >= PERFORMANCE_THRESHOLDS.EXCELLENT.calls && meetings >= PERFORMANCE_THRESHOLDS.EXCELLENT.meetings) {
+                return { text: '<i class="fas fa-trophy"></i> ممتاز', class: 'badge-excellent' };
+            } else if (calls >= PERFORMANCE_THRESHOLDS.GOOD.calls && meetings >= PERFORMANCE_THRESHOLDS.GOOD.meetings) {
+                return { text: '<i class="fas fa-star"></i> جيد', class: 'badge-good' };
+            } else if (calls >= PERFORMANCE_THRESHOLDS.AVERAGE.calls) {
+                return { text: '<i class="fas fa-thumbs-up"></i> متوسط', class: 'badge-average' };
+            } else {
+                return { text: '<i class="fas fa-exclamation-triangle"></i> ضعيف', class: 'badge-poor' };
+            }
+        }
+
+        function getWeekNumber(date) {
+            const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        }
+
+        // ===== UI HELPER FUNCTIONS =====
+        function showNotification(message, type = 'success') {
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500'
+            };
+            
+            const icons = {
+                success: '<i class="fas fa-check-circle"></i>',
+                error: '<i class="fas fa-times-circle"></i>',
+                warning: '<i class="fas fa-exclamation-triangle"></i>',
+                info: '<i class="fas fa-info-circle"></i>'
+            };
+            
+            notification.className = `notification ${colors[type]} text-white`;
+            notification.innerHTML = `${icons[type]} ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, CONFIG.NOTIFICATION_DURATION);
+        }
+
+        function showLoading(show = true) {
+            document.getElementById('loadingOverlay').classList.toggle('hidden', !show);
+        }
+
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                stopDashboardAutoRefresh();
+                localStorage.removeItem('remaxUser');
+                sessionStorage.removeItem('remaxUser');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

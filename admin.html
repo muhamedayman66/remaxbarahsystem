@@ -427,8 +427,17 @@
 
         <div class="max-w-[1800px] mx-auto px-4 md:px-8 pb-8">
             
-            <!-- ===== QUICK STATS SECTION ===== -->
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6" id="quickStats"></div>
+            <!-- ===== QUICK STATS SECTION (MONTHLY) ===== -->
+            <div class="card p-4 mb-6">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b-2 border-orange-500">
+                    <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fas fa-calendar-alt text-orange-500"></i>
+                        إحصائيات الشهر الحالي
+                    </h2>
+                    <span class="text-sm text-gray-600" id="quickStatsMonthLabel">---</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="quickStats"></div>
+            </div>
 
             <!-- ===== NAVIGATION TABS ===== -->
             <div class="card p-4 mb-6 no-print">
@@ -452,63 +461,94 @@
             </div>
 
             <!-- ===== DASHBOARD TAB ===== -->
-            <div id="content-dashboard" class="tab-content">
-                <div class="space-y-6">
-                    
-                    <div class="card p-4 flex items-center justify-between no-print" style="display: none;">
-                        <div class="flex items-center gap-3">
-                            <span class="live-indicator"></span>
-                            <span class="text-sm font-bold text-gray-800">التحديث اللحظي مفعّل</span>
-                            <span class="text-xs text-gray-600">- يتم التحديث كل 30 ثانية</span>
-                        </div>
-                        <div class="text-xs font-semibold text-gray-700">
-                            آخر تحديث: <span id="dashboardLastUpdate" class="text-green-600">---</span>
-                        </div>
-                    </div>
+<div id="content-dashboard" class="tab-content">
+    <div class="space-y-6">
 
-                    <div class="card p-6">
-                        <div class="flex items-center justify-between mb-6 pb-4 border-b-2 border-green-500">
-                            <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
-                                <i class="fas fa-chart-pie text-green-500"></i>
-                                إجمالي الأداء اليوم
-                            </h2>
-                            <span class="text-sm text-gray-600" id="overallTodayDate">---</span>
-                        </div>
-                        <div id="overallTodayStats" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                            <div class="text-center py-10 col-span-full">
-                                <div class="spinner mx-auto mb-4"></div>
-                                <p class="text-gray-500 font-semibold">جاري التحميل...</p>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Live Update Bar -->
+        <div class="card p-4 flex items-center justify-between no-print" style="display: none;">
+            <div class="flex items-center gap-3">
+                <span class="live-indicator"></span>
+                <span class="text-sm font-bold text-gray-800">التحديث اللحظي مفعّل</span>
+                <span class="text-xs text-gray-600">- يتم التحديث كل 30 ثانية</span>
+            </div>
+            <div class="text-xs font-semibold text-gray-700">
+                آخر تحديث: <span id="dashboardLastUpdate" class="text-green-600">---</span>
+            </div>
+        </div>
 
-                    <div class="card p-6">
-                        <div class="flex items-center gap-2 mb-6 pb-4 border-b-2 border-purple-500">
-                            <i class="fas fa-trophy text-purple-500 text-xl"></i>
-                            <h2 class="text-xl font-bold text-gray-800">أفضل 5 أداءات اليوم</h2>
-                        </div>
-                        <div id="topPerformersToday" class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                            <div class="col-span-full text-center py-10">
-                                <div class="spinner mx-auto mb-4"></div>
-                                <p class="text-gray-500 font-semibold">جاري التحميل...</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card p-6">
-                        <div class="flex items-center gap-2 mb-6 pb-4 border-b-2 border-blue-500">
-                            <i class="fas fa-users text-blue-500 text-xl"></i>
-                            <h2 class="text-xl font-bold text-gray-800">نظرة عامة على الفرق اليوم</h2>
-                        </div>
-                        <div id="teamsOverview" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="col-span-2 text-center py-10">
-                                <div class="spinner mx-auto mb-4"></div>
-                                <p class="text-gray-500 font-semibold">جاري التحميل...</p>
-                            </div>
-                        </div>
-                    </div>
+        <!-- ===== Daily Overall Stats (2) ===== -->
+        <div class="card p-6">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b-2 border-green-500">
+                <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                    <i class="fas fa-chart-pie text-green-500"></i>
+                    إجمالي الأداء اليوم
+                </h2>
+                <span class="text-sm text-gray-600" id="overallTodayDate">---</span>
+            </div>
+            <div id="overallTodayStats" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="text-center py-10 col-span-full">
+                    <div class="spinner mx-auto mb-4"></div>
+                    <p class="text-gray-500 font-semibold">جاري التحميل...</p>
                 </div>
             </div>
+        </div>
+
+        <!-- ===== Top 5 Today (3) ===== -->
+        <div class="card p-6">
+            <div class="flex items-center gap-2 mb-6 pb-4 border-b-2 border-purple-500">
+                <i class="fas fa-trophy text-purple-500 text-xl"></i>
+                <h2 class="text-xl font-bold text-gray-800">أفضل 5 أداءات اليوم</h2>
+            </div>
+            <div id="topPerformersToday" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="col-span-full text-center py-10">
+                    <div class="spinner mx-auto mb-4"></div>
+                    <p class="text-gray-500 font-semibold">جاري التحميل...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Teams Overview Today (4) ===== -->
+        <div class="card p-6">
+            <div class="flex items-center gap-2 mb-6 pb-4 border-b-2 border-blue-500">
+                <i class="fas fa-users text-blue-500 text-xl"></i>
+                <h2 class="text-xl font-bold text-gray-800">نظرة عامة على الفرق اليوم</h2>
+            </div>
+            <div id="teamsOverview" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="col-span-2 text-center py-10">
+                    <div class="spinner mx-auto mb-4"></div>
+                    <p class="text-gray-500 font-semibold">جاري التحميل...</p>
+                </div>
+            </div>
+        </div>
+                <!-- ===== Top 10 Month (6) ===== -->
+        <div class="card p-6">
+            <div class="flex items-center gap-2 mb-6 pb-4 border-b-2 border-indigo-500">
+                <i class="fas fa-chart-line text-indigo-500 text-xl"></i>
+                <h2 class="text-xl font-bold text-gray-800">أفضل 10 أداءات هذا الشهر</h2>
+            </div>
+            <div id="topPerformersMonth" class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="col-span-full text-center py-10">
+                    <div class="spinner mx-auto mb-4"></div>
+                    <p class="text-gray-500 font-semibold">جاري التحميل...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Teams Overview Month (5) ===== -->
+        <div class="card p-6">
+            <div class="flex items-center gap-2 mb-6 pb-4 border-b-2 border-teal-500">
+                <i class="fas fa-users-cog text-teal-500 text-xl"></i>
+                <h2 class="text-xl font-bold text-gray-800">نظرة عامة على الفرق - الشهر الحالي</h2>
+            </div>
+            <div id="teamsOverviewMonth" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="col-span-2 text-center py-10">
+                    <div class="spinner mx-auto mb-4"></div>
+                    <p class="text-gray-500 font-semibold">جاري التحميل...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
             <!-- ===== REPORTS TAB ===== -->
             <div id="content-reports" class="tab-content hidden">
@@ -888,52 +928,75 @@
             if (tab === 'analytics') loadAnalytics();
         }
 
-        // ===== DASHBOARD FUNCTIONS =====
         async function loadDashboard(silent = false) {
-            if (!silent) showLoading(true);
-            
-            try {
-                const today = new Date().toISOString().split('T')[0];
-                const url = `${CONFIG.SCRIPT_URL}?action=getWeekly&team=ALL&start=${today}&end=${today}`;
-                const response = await fetch(url);
-                const result = await response.json();
-                
-                const todayData = result.data || [];
-                State.lastDashboardData = todayData;
-                
-                const dateStr = new Date().toLocaleDateString('ar-EG', { 
-                    weekday: 'long', 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                });
-                document.getElementById('overallTodayDate').textContent = dateStr;
-                
-                displayQuickStats(todayData);
-                displayOverallTodayStats(todayData);
-                displayTopPerformersToday(todayData);
-                await displayTeamsOverview(todayData);
-                
-                const now = new Date();
-                document.getElementById('dashboardLastUpdate').textContent = now.toLocaleTimeString('ar-EG');
-                
-                if (!silent) {
-                    showLoading(false);
-                    if (todayData.length === 0) {
-                        showNotification('لا توجد تقارير لليوم بعد', 'info');
-                    } else {
-                        showNotification(`تم تحميل ${todayData.length} تقرير لليوم`, 'success');
-                    }
-                }
-                
-            } catch (error) {
-                if (!silent) showLoading(false);
-                console.error('Error loading dashboard:', error);
-                if (!silent) {
-                    showNotification('خطأ في تحميل البيانات: ' + error.message, 'error');
-                }
+    if (!silent) showLoading(true);
+    
+    try {
+        const today = new Date().toISOString().split('T')[0];
+        
+        // جلب بيانات الشهر
+        const firstDayOfMonth = new Date();
+        firstDayOfMonth.setDate(1);
+        const monthStart = firstDayOfMonth.toISOString().split('T')[0];
+        
+        const monthUrl = `${CONFIG.SCRIPT_URL}?action=getWeekly&team=ALL&start=${monthStart}&end=${today}`;
+        const monthResponse = await fetch(monthUrl);
+        const monthResult = await monthResponse.json();
+        const monthData = monthResult.data || [];
+        
+        // جلب بيانات اليوم
+        const todayUrl = `${CONFIG.SCRIPT_URL}?action=getWeekly&team=ALL&start=${today}&end=${today}`;
+        const todayResponse = await fetch(todayUrl);
+        const todayResult = await todayResponse.json();
+        const todayData = todayResult.data || [];
+        
+        State.lastDashboardData = todayData;
+        
+        // عرض الإحصائيات العامة للشهر (Quick Stats)
+        const monthStr = new Date().toLocaleDateString('ar-EG', { 
+            year: 'numeric', 
+            month: 'long'
+        });
+        document.getElementById('quickStatsMonthLabel').textContent = monthStr;
+        displayQuickStats(monthData);
+        
+        // عرض بيانات اليوم
+        const dateStr = new Date().toLocaleDateString('ar-EG', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        document.getElementById('overallTodayDate').textContent = dateStr;
+        
+        displayOverallTodayStats(todayData);
+        displayTopPerformersToday(todayData);
+        await displayTeamsOverview(todayData);
+        
+        // عرض بيانات الشهر
+        displayTopPerformersMonth(monthData);
+        await displayTeamsOverviewMonth(monthData);
+        
+        const now = new Date();
+        document.getElementById('dashboardLastUpdate').textContent = now.toLocaleTimeString('ar-EG');
+        
+        if (!silent) {
+            showLoading(false);
+            if (todayData.length === 0) {
+                showNotification('لا توجد تقارير لليوم بعد', 'info');
+            } else {
+                showNotification(`تم تحميل ${todayData.length} تقرير لليوم و ${monthData.length} تقرير للشهر`, 'success');
             }
         }
+        
+    } catch (error) {
+        if (!silent) showLoading(false);
+        console.error('Error loading dashboard:', error);
+        if (!silent) {
+            showNotification('خطأ في تحميل البيانات: ' + error.message, 'error');
+        }
+    }
+}
 
         function startDashboardAutoRefresh() {
             if (State.dashboardRefreshInterval) {
@@ -952,29 +1015,32 @@
             }
         }
 
-        function displayQuickStats(data) {
-            const stats = calculateStats(data);
-            const avgCalls = data.length > 0 ? (stats.totalCalls / data.length).toFixed(1) : '0';
-            
-            const statsData = [
-                { icon: 'fas fa-users', label: 'وكلاء قدموا تقارير', value: data.length, color: 'blue' },
-                { icon: 'fas fa-phone', label: 'إجمالي المكالمات', value: stats.totalCalls, color: 'indigo' },
-                { icon: 'fas fa-home', label: 'إجمالي الاجتماعات', value: stats.totalMeetings, color: 'purple' },
-                { icon: 'fas fa-heart', label: 'إجمالي المهتمون', value: stats.totalInterested, color: 'red' },
-                { icon: 'fab fa-whatsapp', label: 'إجمالي واتساب', value: stats.totalWhatsapp, color: 'green' },
-                { icon: 'fas fa-chart-pie', label: 'متوسط المكالمات', value: avgCalls, color: 'teal' }
-            ];
-            
-            const html = statsData.map(stat => `
-                <div class="stat-card p-6 rounded-2xl text-center shadow-lg">
-                    <div class="text-4xl mb-2"><i class="${stat.icon}"></i></div>
-                    <div class="text-sm text-gray-600 font-bold">${stat.label}</div>
-                    <div class="text-4xl font-black text-${stat.color}-600 mt-2">${stat.value}</div>
-                </div>
-            `).join('');
-            
-            document.getElementById('quickStats').innerHTML = html;
-        }
+        // استبدل هذه الدالة
+function displayQuickStats(data) {
+    const stats = calculateStats(data);
+    const uniqueAgents = [...new Set(data.map(r => r.agent))].length;
+    const totalDays = [...new Set(data.map(r => r.date))].length;
+    const avgCallsPerDay = totalDays > 0 ? (stats.totalCalls / totalDays).toFixed(1) : '0';
+    
+    const statsData = [
+        { icon: 'fas fa-users', label: 'عدد الوكلاء', value: uniqueAgents, color: 'blue' },
+        { icon: 'fas fa-calendar-check', label: 'أيام العمل', value: totalDays, color: 'gray' },
+        { icon: 'fas fa-phone', label: 'إجمالي المكالمات', value: stats.totalCalls, color: 'indigo' },
+        { icon: 'fas fa-home', label: 'إجمالي الاجتماعات', value: stats.totalMeetings, color: 'purple' },
+        { icon: 'fas fa-heart', label: 'إجمالي المهتمون', value: stats.totalInterested, color: 'red' },
+        { icon: 'fas fa-chart-pie', label: 'متوسط المكالمات/يوم', value: avgCallsPerDay, color: 'teal' }
+    ];
+    
+    const html = statsData.map(stat => `
+        <div class="stat-card p-6 rounded-2xl text-center shadow-lg">
+            <div class="text-4xl mb-2"><i class="${stat.icon}"></i></div>
+            <div class="text-sm text-gray-600 font-bold">${stat.label}</div>
+            <div class="text-4xl font-black text-${stat.color}-600 mt-2">${stat.value}</div>
+        </div>
+    `).join('');
+    
+    document.getElementById('quickStats').innerHTML = html;
+}
 
         function displayOverallTodayStats(data) {
             const stats = calculateStats(data);
@@ -1127,6 +1193,148 @@
             
             document.getElementById('teamsOverview').innerHTML = html;
         }
+
+function displayTopPerformersMonth(data) {
+    if (data.length === 0) {
+        document.getElementById('topPerformersMonth').innerHTML = `
+            <div class="col-span-full text-center py-10">
+                <div class="text-6xl mb-4"><i class="fas fa-calendar-times text-gray-300"></i></div>
+                <p class="text-gray-500 text-lg font-bold">لا توجد بيانات للشهر</p>
+            </div>
+        `;
+        return;
+    }
+    
+    // تجميع البيانات حسب الوكيل
+    const agentsMap = {};
+    data.forEach(report => {
+        if (!agentsMap[report.agent]) {
+            agentsMap[report.agent] = {
+                agent: report.agent,
+                team: report.team,
+                totalCalls: 0,
+                totalMeetings: 0,
+                totalInterested: 0,
+                totalWhatsapp: 0,
+                days: 0
+            };
+        }
+        agentsMap[report.agent].totalCalls += parseInt(report.coldCalls || 0);
+        agentsMap[report.agent].totalMeetings += parseInt(report.meetings || 0);
+        agentsMap[report.agent].totalInterested += parseInt(report.interested || 0);
+        agentsMap[report.agent].totalWhatsapp += parseInt(report.whatsappSent || 0);
+        agentsMap[report.agent].days++;
+    });
+    
+    // ترتيب حسب المكالمات
+    const sorted = Object.values(agentsMap).sort((a, b) => b.totalCalls - a.totalCalls).slice(0, 10);
+    
+    const colors = [
+        'from-yellow-100 to-yellow-200 border-yellow-500',
+        'from-gray-100 to-gray-200 border-gray-400',
+        'from-orange-100 to-orange-200 border-orange-400',
+        'from-blue-100 to-blue-200 border-blue-400',
+        'from-green-100 to-green-200 border-green-400',
+        'from-purple-100 to-purple-200 border-purple-400',
+        'from-pink-100 to-pink-200 border-pink-400',
+        'from-indigo-100 to-indigo-200 border-indigo-400',
+        'from-teal-100 to-teal-200 border-teal-400',
+        'from-red-100 to-red-200 border-red-400'
+    ];
+    
+    const html = sorted.map((agent, index) => {
+        const avgCalls = (agent.totalCalls / agent.days).toFixed(1);
+        const avgMeetings = (agent.totalMeetings / agent.days).toFixed(1);
+        
+        return `
+            <div class="bg-gradient-to-br ${colors[index]} p-5 rounded-2xl border-4 shadow-xl">
+                <div class="text-center mb-3">
+                    <div class="text-4xl mb-2 font-black text-gray-700">#${index + 1}</div>
+                    <div class="text-lg font-black text-gray-800">${agent.agent}</div>
+                    <div class="text-xs text-gray-600 mt-1">${agent.team}</div>
+                    <div class="text-xs text-gray-500 mt-1">${agent.days} يوم عمل</div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                    <div class="bg-white bg-opacity-70 p-2 rounded-lg">
+                        <div class="text-gray-600">مكالمات</div>
+                        <div class="text-2xl font-black text-indigo-600">${agent.totalCalls}</div>
+                        <div class="text-xs text-gray-500">متوسط: ${avgCalls}</div>
+                    </div>
+                    <div class="bg-white bg-opacity-70 p-2 rounded-lg">
+                        <div class="text-gray-600">اجتماعات</div>
+                        <div class="text-2xl font-black text-purple-600">${agent.totalMeetings}</div>
+                        <div class="text-xs text-gray-500">متوسط: ${avgMeetings}</div>
+                    </div>
+                    <div class="bg-white bg-opacity-70 p-2 rounded-lg">
+                        <div class="text-gray-600">مهتمون</div>
+                        <div class="text-xl font-black text-red-600">${agent.totalInterested}</div>
+                    </div>
+                    <div class="bg-white bg-opacity-70 p-2 rounded-lg">
+                        <div class="text-gray-600">واتساب</div>
+                        <div class="text-xl font-black text-green-600">${agent.totalWhatsapp}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    document.getElementById('topPerformersMonth').innerHTML = html;
+}
+
+async function displayTeamsOverviewMonth(monthData) {
+    const teams = ['DR. REHAM', 'MR. MINA', 'MR. ADEL', 'MR. MAHMOUD'];
+    const colors = {
+        'DR. REHAM': { bg: 'from-purple-50 to-purple-100', border: 'border-purple-300', text: 'text-purple-700' },
+        'MR. MINA': { bg: 'from-blue-50 to-blue-100', border: 'border-blue-300', text: 'text-blue-700' },
+        'MR. ADEL': { bg: 'from-indigo-50 to-indigo-100', border: 'border-indigo-300', text: 'text-indigo-700' },
+        'MR. MAHMOUD': { bg: 'from-teal-50 to-teal-100', border: 'border-teal-300', text: 'text-teal-700' }
+    };
+    
+    const html = teams.map(team => {
+        const teamData = monthData.filter(r => r.team === team);
+        const stats = calculateStats(teamData);
+        const totalDays = [...new Set(teamData.map(r => r.date))].length;
+        const avgCalls = totalDays > 0 ? (stats.totalCalls / totalDays).toFixed(1) : '0';
+        const uniqueAgents = [...new Set(teamData.map(r => r.agent))].length;
+        const color = colors[team];
+        
+        return `
+            <div class="bg-gradient-to-br ${color.bg} p-6 rounded-2xl border-2 ${color.border} shadow-lg card-hover">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h4 class="text-xl font-black ${color.text}">${team}</h4>
+                        <p class="text-sm text-gray-600">${uniqueAgents} وكيل | ${totalDays} يوم عمل</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-gray-600">متوسط المكالمات/يوم</div>
+                        <div class="text-3xl font-black ${color.text}">${avgCalls}</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="bg-white p-3 rounded-lg">
+                        <div class="text-xs text-gray-600">مكالمات</div>
+                        <div class="text-xl font-black text-indigo-600">${stats.totalCalls}</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg">
+                        <div class="text-xs text-gray-600">اجتماعات</div>
+                        <div class="text-xl font-black text-purple-600">${stats.totalMeetings}</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg">
+                        <div class="text-xs text-gray-600">مهتمون</div>
+                        <div class="text-xl font-black text-red-600">${stats.totalInterested}</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg">
+                        <div class="text-xs text-gray-600">واتساب</div>
+                        <div class="text-xl font-black text-green-600">${stats.totalWhatsapp}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    document.getElementById('teamsOverviewMonth').innerHTML = html;
+}
 
         // ===== REPORTS FUNCTIONS =====
         function loadReportAgents() {
